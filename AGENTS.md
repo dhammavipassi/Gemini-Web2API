@@ -36,7 +36,14 @@ go test -mod=readonly -vet=off ./...
 # 健康 / 管理端
 curl -s http://127.0.0.1:8007/readyz
 open http://127.0.0.1:8007/
+# 账号重登（单命令）：自动开专用 Chrome → 登录 → 自动发现/导入/verify → 达标自动关窗
+python3 scripts/login-loop.py --open-chrome --expect 5 --require-pro
+# 账号巡检（_scripts，每 5 分钟由 LaunchAgent 自动跑；单独跑一次看状态）
+python3 ~/Github_projects/_scripts/gemini_web_gateway_monitor.py --no-alert
 ```
+
+- 账号重登触发：`_scripts/gemini_web_gateway_monitor.py` 推到 OmniFocus `故障 · Gemini Web 网关` 时，按备注步骤跑上面的重登命令即可；`auth_required`（需重登）账号会在浏览器重新登录后被 `login-loop.py` 以 `relogin` 路径重新导入（`--expect 5` 达标退出）。
+- 账号来源是 Cookie 导入（macOS 上上游不支持 Chrome OAuth 续签，仅 Windows amd64），会话失效只能人工重登；网关自身每 ~10 分钟轮换 Cookie 保活。
 
 ## 验收判据
 
