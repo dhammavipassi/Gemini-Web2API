@@ -14,7 +14,7 @@ updated: 2026-12-19
 
 - 本机常驻：LaunchAgent `com.dhammavipassi.gemini-web2api` → `bin/gemini-web2api --listen 127.0.0.1:8007 --open-ui=false`，WorkingDirectory=仓库根。
 - 运行数据：`data/`（SQLite 请求账本、日志）、`auth/`（账号状态）、`.env`（配置）均在 `.gitignore`，只留本机。
-- 当前状态：guest 模式（0 账号），只暴露访客可用模型；挂账号后在管理端 / `setup` 导入 cookie。
+- 当前状态：已导入 5 个 Google AI Pro 账号（2026-12-19，专用 Chrome 登录 profile `~/.local/share/gemini-web2api-login-profile` 经 CDP 导入，随后该登录窗口已关闭）；`/readyz` → accounts=5 available=5。
 
 ## 边界
 
